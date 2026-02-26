@@ -1,0 +1,11 @@
+---
+const { icon, title, description } = Astro.props;
+---
+
+<div class="flex flex-col items-center text-center p-6 bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+  <div class="text-[#9A0809] mb-4 text-4xl">
+    {icon} <!-- Aquí puede ser emoji, SVG o componente de icono -->
+  </div>
+  <h3 class=" text-xl mb-2">{title}</h3>
+  <p class="text-gray-600">{description}</p>
+</div>

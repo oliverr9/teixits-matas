@@ -1,8 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import logoMatasQualitat from '../assets/logos/teixits-matas-qualitat.png';
-import CategoryCard from "./CategoryCard.astro"
-const { title, image, href } = Astro.props;
 ---
 
 <main class="bg-gradient-to-b from-black to-white to-[50%]">
@@ -35,31 +33,6 @@ const { title, image, href } = Astro.props;
         </div>
       </a>
     </div>
-    
-  </section>
-
-  <section id="categorias" class="w-full h-auto mt-32 grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto px-6">
-    
-    <CategoryCard
-      title="Almohadas"
-      image="/carta-almohadas.jpeg"
-      href="/products/almohadas"
-    />
-    <CategoryCard
-      title="Cortinas"
-      image="/cortinas.webp"
-      href="/products/cortinas"
-    />
-    <CategoryCard
-      title="Edredones"
-      image="/edredon.jpg"
-      href="/products/edredones"
-    />
-    <CategoryCard
-      title="Sabanas"
-      image="/sabana.jpg"
-      href="/products/sabanas"
-    />
     
   </section>
 </main>

@@ -1,7 +1,51 @@
 ---
 import Main from '../components/Main.astro'
 import Layout from '../layouts/Layout.astro';
+import CategoryCard from "../components/CategoryCard.astro"
 import '../styles/global.css';
+import ProductCard from "../components/ProductCard.astro";
+import Emocional from "../components/Emocional.astro";
+
+const advantages = [
+  {
+    title: "200 años de tradición",
+    description: "Contamos con una larga historia de calidad y confianza en el sector textil desde 1812",
+    image: "/images/quality.jpg"
+  },
+  {
+    title: "Atención personalizada",
+    description: "Asesoramiento cercano en tienda física, como en casa",
+    image: "/images/personalized.jpg"
+  },
+  {
+    title: "Experiencia familiar",
+    description: "Más de 200 años acompañando familias en su hogar",
+    image: "/images/family.jpg"
+  },
+  {
+    title: "Servicio a domicilio",
+    description: "Servicio de instalación de cortinas a domicilio en Figueres y alrededores",
+    image: "/images/shipping.jpg"
+  }
+];
+
+const featuredProducts = [
+  {
+    title: "Juego de Sábanas Algodón 100%",
+    image: "/carta-almohadas.jpeg",
+    price: "49,90€"
+  },
+  {
+    title: "Edredón Nórdico Premium",
+    image: "/cortinas.webp",
+    price: "89,90€"
+  },
+  {
+    title: "Toallas Hotel Collection",
+    image: "/edredon.jpg",
+    price: "19,90€"
+  }
+];
 ---
 <head>
   <meta charset="UTF-8">
@@ -9,8 +53,67 @@ import '../styles/global.css';
   <link rel="icon" type="image/png" href="/favicon.png" />
 </head>
 <Main></Main>
+  <section id="categorias" class="w-full h-auto my-16 grid grid-cols-1 md:grid-cols-2 gap-12 max-w-[90%] mx-auto px-2">  
+    <CategoryCard
+      title="Almohadas"
+      image="/carta-almohadas.jpeg"
+      href="/products/almohadas"
+    />
+    <CategoryCard
+      title="Cortinas"
+      image="/cortinas.webp"
+      href="/products/cortinas"
+    />
+    <CategoryCard
+      title="Edredones"
+      image="/edredon.jpg"
+      href="/products/edredones"
+    />
+    <CategoryCard
+      title="Sabanas"
+      image="/sabana.jpg"
+      href="/products/sabanas"
+    />
+    
+  </section>
+  <section class="py-12 bg-[#fafafa] ">
+
+  <div class="max-w-full mx-auto px-6">
+
+    <h2 class="text-3xl text-center font-semibold mb-2">
+      Productos destacados
+    </h2>
+    <div class="h-1 w-52 bg-matas-rojo mb-16 mx-auto"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      {featuredProducts.map(product => (
+        <ProductCard {...product} />
+      ))}
+    </div>
+
+  </div>
+</section>
+<Emocional></Emocional>
+<section class="py-24 bg-[#fafafa]">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-3xl mb-2 font-semibold">Por qué elegirnos</h2>
+      <div class="h-1 w-52 bg-matas-rojo mx-auto mb-16"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      {advantages.map((adv) => (
+        <div class="flex flex-col md:flex-row items-center bg-white shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+          
+          <img src={adv.image} alt={adv.title} class="w-full md:w-1/3 h-64 object-cover"/>
+          
+          <div class="p-8 md:p-12 flex flex-col justify-center">
+            <h3 class=" text-2xl mb-4">{adv.title}</h3>
+            <div class="w-16 h-[2px] bg-[#9A0809] mb-4"></div>
+            <p class="text-gray-700">{adv.description}</p>
+          </div>
+
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 <Layout></Layout>
-
-
-
-
