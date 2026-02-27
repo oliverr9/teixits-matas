@@ -2,7 +2,7 @@
 const { title, image, price } = Astro.props;
 ---
 
-<div class="group relative">
+<div class="group relative ">
   
   <div class="overflow-hidden">
     <img
@@ -15,7 +15,7 @@ const { title, image, price } = Astro.props;
   </div>
 
   <!-- Info -->
-  <div class="mt-4 text-center space-y-1">
+  <div class="mt-4 text-center space-y-1 ">
     <h3 class="text-lg">{title}</h3>
     <p class="text-gray-600">{price}</p>
   </div>
@@ -24,13 +24,13 @@ const { title, image, price } = Astro.props;
   <div
     class="absolute inset-0 flex items-center justify-center
            opacity-0 group-hover:opacity-100
-           transition duration-300"
+           transition duration-300 "
   >
     <button
       class="bg-[#9A0809] text-white px-6 py-2 rounded-full
              hover:bg-[#7f0607] transition"
     >
-      Ver producto
+      Veure producte
     </button>
   </div>
 

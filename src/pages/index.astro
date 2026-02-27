@@ -8,41 +8,45 @@ import Emocional from "../components/Emocional.astro";
 
 const advantages = [
   {
-    title: "200 años de tradición",
-    description: "Contamos con una larga historia de calidad y confianza en el sector textil desde 1812",
-    image: "/images/quality.jpg"
+    title: "200 anys de tradició",
+    description: "Contem amb una llarga història de qualitat i confiança en el sector textil des de 1812",
+    image: "/maquina_escriure.jpg",
+    imgClass: "object-[20%_50%]"
   },
   {
-    title: "Atención personalizada",
-    description: "Asesoramiento cercano en tienda física, como en casa",
-    image: "/images/personalized.jpg"
+    title: "Atenció personalitzada",
+    description: "Atenció personalitzada a cada client per garantir la millor experiència de compra.",
+    image: "/",
+    imgClass: "object-[50%_50%]"
   },
   {
-    title: "Experiencia familiar",
-    description: "Más de 200 años acompañando familias en su hogar",
-    image: "/images/family.jpg"
+    title: "Experiència familiar",
+    description: "Més de 7 generacions familiars dedicades a oferir els millors productes i serveis al nostres clients",
+    image: "/foto_vella.jpg",
+    imgClass: "object-[90%_50%]"
   },
   {
-    title: "Servicio a domicilio",
-    description: "Servicio de instalación de cortinas a domicilio en Figueres y alrededores",
-    image: "/images/shipping.jpg"
+    title: "Servei a domicili",
+    description: "Servei de instal.lació de cortines a domicili a Figueres i voltants.",
+    image: "/aparadpr4.jpg",
+    imgClass: "object-[70%_50%]"
   }
 ];
 
 const featuredProducts = [
   {
-    title: "Juego de Sábanas Algodón 100%",
-    image: "/carta-almohadas.jpeg",
+    title: "Joc de Llançols Cotó 100%",
+    image: "/tovalloles1.jpg",
     price: "49,90€"
   },
   {
-    title: "Edredón Nórdico Premium",
-    image: "/cortinas.webp",
+    title: "Edredón Nórdic Premium",
+    image: "/aparadpr4.jpg",
     price: "89,90€"
   },
   {
-    title: "Toallas Hotel Collection",
-    image: "/edredon.jpg",
+    title: "Tovalloles Hotel Collection",
+    image: "/tovalloles3.jpg",
     price: "19,90€"
   }
 ];
@@ -55,23 +59,23 @@ const featuredProducts = [
 <Main></Main>
   <section id="categorias" class="w-full h-auto my-16 grid grid-cols-1 md:grid-cols-2 gap-12 max-w-[90%] mx-auto px-2">  
     <CategoryCard
-      title="Almohadas"
-      image="/carta-almohadas.jpeg"
+      title="Coixins"
+      image="/coixins1.jpg"
       href="/products/almohadas"
     />
     <CategoryCard
-      title="Cortinas"
+      title="Cortines"
       image="/cortinas.webp"
       href="/products/cortinas"
     />
     <CategoryCard
-      title="Edredones"
-      image="/edredon.jpg"
+      title="Edredons"
+      image="/tovalloles2.jpg"
       href="/products/edredones"
     />
     <CategoryCard
-      title="Sabanas"
-      image="/sabana.jpg"
+      title="Llançols"
+      image="/aparador.jpg"
       href="/products/sabanas"
     />
     
@@ -81,11 +85,11 @@ const featuredProducts = [
   <div class="max-w-full mx-auto px-6">
 
     <h2 class="text-3xl text-center font-semibold mb-2">
-      Productos destacados
+      Productes destacats
     </h2>
-    <div class="h-1 w-52 bg-matas-rojo mb-16 mx-auto"></div>
+    <div class="h-1 w-52 bg-matas-rojo mb-16 mx-auto "></div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 ">
       {featuredProducts.map(product => (
         <ProductCard {...product} />
       ))}
@@ -96,14 +100,14 @@ const featuredProducts = [
 <Emocional></Emocional>
 <section class="py-24 bg-[#fafafa]">
   <div class="max-w-6xl mx-auto px-6 text-center">
-    <h2 class="text-3xl mb-2 font-semibold">Por qué elegirnos</h2>
+    <h2 class="text-3xl mb-2 font-semibold">Per que nosaltres?</h2>
       <div class="h-1 w-52 bg-matas-rojo mx-auto mb-16"></div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
       {advantages.map((adv) => (
         <div class="flex flex-col md:flex-row items-center bg-white shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
           
-          <img src={adv.image} alt={adv.title} class="w-full md:w-1/3 h-64 object-cover"/>
+          <img src={adv.image} alt={adv.title} class={`${adv.imgClass} w-full md:w-1/3 h-64 object-cover`}/>
           
           <div class="p-8 md:p-12 flex flex-col justify-center">
             <h3 class=" text-2xl mb-4">{adv.title}</h3>
